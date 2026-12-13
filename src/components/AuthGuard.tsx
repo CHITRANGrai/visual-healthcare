@@ -24,6 +24,14 @@ const AuthGuard = ({ children }: { children: React.ReactNode }) => {
       return;
     }
 
+    if (!supabase) {
+      setAuthenticated(false);
+      setLoading(false);
+      setProfileChecked(true);
+      navigate("/auth", { replace: true });
+      return;
+    }
+
     // Set up listener FIRST
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setAuthenticated(!!session?.user);

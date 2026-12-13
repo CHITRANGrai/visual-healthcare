@@ -97,7 +97,7 @@ const Settings = () => {
   }, [userProfile]);
 
   useEffect(() => {
-    if (isGuest) return;
+    if (isGuest || !supabase) return;
     let cancelled = false;
 
     (async () => {

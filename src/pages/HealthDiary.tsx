@@ -27,6 +27,10 @@ const HealthDiary = () => {
   // Fetch user entries
   const fetchEntries = async () => {
     setLoading(true);
+    if (!supabase) {
+      setLoading(false);
+      return;
+    }
     // Use `as any` to bypass missing table types
     const { data, error } = await (supabase as any)
       .from("diary_entries")

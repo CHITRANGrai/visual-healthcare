@@ -22,7 +22,7 @@ function setLocalAppointments(appointments: Appointment[]) {
 }
 
 export async function fetchAppointments(): Promise<Appointment[]> {
-  if (isGuestSession()) {
+  if (isGuestSession() || !supabase) {
     return getLocalAppointments();
   }
 
@@ -53,7 +53,7 @@ export async function fetchAppointments(): Promise<Appointment[]> {
 
 // Add an appointment (guest: localStorage, auth: supabase)
 export async function addAppointment(appointment: Appointment): Promise<boolean> {
-  if (isGuestSession()) {
+  if (isGuestSession() || !supabase) {
     const all = getLocalAppointments();
     setLocalAppointments([...all, appointment]);
     return true;
@@ -76,7 +76,7 @@ export async function addAppointment(appointment: Appointment): Promise<boolean>
 
 // Optional: delete, update, etc., if you ever need below (not used in Booking/History now).
 export async function removeAppointment(id: string): Promise<boolean> {
-  if (isGuestSession()) {
+  if (isGuestSession() || !supabase) {
     const all = getLocalAppointments();
     setLocalAppointments(all.filter((a) => a.id !== id));
     return true;

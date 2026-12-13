@@ -87,7 +87,7 @@ const Header = ({ onMenuClick }: HeaderProps) => {
   useEffect(() => {
     // Fetch username/email from Supabase (do not override profileImage if already set via localStorage)
     async function fetchUserProfile() {
-      if (isGuest) return; // Do not fetch profile for guest session
+      if (isGuest || !supabase) return; // Do not fetch profile for guest session
       const { data: { user } } = await supabase.auth.getUser();
       if (user?.id) {
         const { data: profileData } = await supabase

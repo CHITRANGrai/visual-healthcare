@@ -22,9 +22,14 @@ const Auth = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // If already authenticated, or guest session is present, redirect to home
+    if (localStorage.getItem(GUEST_KEY) === "true") {
+      navigate("/", { replace: true });
+      return;
+    }
+    if (!supabase) return;
+
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session?.user || localStorage.getItem(GUEST_KEY) === "true") {
+      if (session?.user) {
         navigate("/", { replace: true });
       }
     });
@@ -36,6 +41,12 @@ const Auth = () => {
     setErrorMsg(null);
     setSuccessMsg(null);
     setEmailVerificationMsg(null);
+
+    if (!supabase) {
+      setErrorMsg("Accounts are not connected yet. Use Open as Guest.");
+      setLoading(false);
+      return;
+    }
 
     if (authMode === "login") {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
