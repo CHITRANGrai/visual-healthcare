@@ -2,7 +2,7 @@
 
 Visual Healthcare is a patient health dashboard where you can book doctor appointments, follow them on a calendar, keep a health diary with photos, and find hospitals, clinics, doctors and pharmacies near an Indian PIN code. It is a React and TypeScript single page app. Supabase handles accounts, the Postgres database (with row level security, so each user can only reach their own rows) and photo storage, and two small Vercel functions fetch the Find Care data from OpenStreetMap.
 
-**Live demo:** [visual-health-overview-main.vercel.app](https://visual-health-overview-main.vercel.app/)
+**Live demo:** [health-care-sooty-tau.vercel.app](https://health-care-sooty-tau.vercel.app/)
 
 To look around without an account, open the demo and click **Open as Guest** on the login page. Guest appointments are kept only in your browser. To try the health diary and save appointments to an account, click **Sign up** under the login form and create one.
 
@@ -157,7 +157,7 @@ vite.config.ts            dev server on port 8080, @ alias for src/
 ### Clone and install
 
 ```bash
-git clone https://github.com/tm33976/visual-healthcare.git
+git clone https://github.com/CHITRANGrai/visual-healthcare.git
 cd visual-healthcare
 npm install
 ```
@@ -184,7 +184,7 @@ Both values are in your Supabase project's settings. `src/integrations/supabase/
 3. In Authentication, make sure the Email provider is enabled. Under URL Configuration, set the Site URL to where the app runs (such as `http://localhost:8080` or your Vercel URL), and add the same address followed by `/auth` to the redirect URLs so that password reset links come back to the app.
 4. Decide whether new users must confirm their email. With confirmation off, signing up logs the user straight in. With it on, the app asks them to check their inbox, and they choose their username when they first sign in.
 
-The SQL files lived in `supabase/migrations/` until commit [`5c8c1a0`](https://github.com/tm33976/visual-healthcare/commit/5c8c1a0) removed them from the repository. They are reproduced below exactly as they were in [the last commit that had them](https://github.com/tm33976/visual-healthcare/tree/3edbd2562f746acdde45fc4448cb5470b65247e3/supabase/migrations).
+The SQL that creates the tables is reproduced below. Run these four scripts in order.
 
 <details>
 <summary><strong>Schema SQL: the four migration files</strong></summary>
@@ -399,7 +399,7 @@ npm run preview    # serve dist/ locally
 
 ## Author
 
-**Tushar Mishra**
+**Chitrang**
 
-* GitHub: [tm33976](https://github.com/tm33976)
-* LinkedIn: [Tushar Mishra](https://www.linkedin.com/in/tushar-mishra-5253ab311/)
+* GitHub: [CHITRANGrai](https://github.com/CHITRANGrai)
+* LinkedIn: [Chitrang Rai](https://www.linkedin.com/in/chitrang-rai)

@@ -11,7 +11,7 @@ const ENDPOINTS = [
   "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 ];
 
-const UA = "visual-healthcare/1.0 (https://visual-health-overview-main.vercel.app)";
+const UA = "visual-healthcare/1.0 (https://health-care-sooty-tau.vercel.app)";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Use POST." });

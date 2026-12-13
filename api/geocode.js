@@ -4,7 +4,7 @@
 // usage policy asks for an identifying User-Agent, which browsers will not let
 // you set, and going same-origin removes CORS from the equation entirely.
 
-const UA = "visual-healthcare/1.0 (https://visual-health-overview-main.vercel.app)";
+const UA = "visual-healthcare/1.0 (https://health-care-sooty-tau.vercel.app)";
 
 export default async function handler(req, res) {
   const pin = String(req.query.pin || "");
